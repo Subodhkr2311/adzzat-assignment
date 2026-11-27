@@ -1,0 +1,6 @@
+# Keep line endings consistent across platforms
+* text=auto
+
+# Ensure shell scripts and container files keep LF endings
+*.sh text eol=lf
+Dockerfile text eol=lf

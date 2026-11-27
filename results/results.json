@@ -1,0 +1,12 @@
+{
+  "cobol-interest-fix": [
+    {"runner": "no-op (unchanged code)", "reward": 0, "note": "scripts/check_task.sh cobol-interest-fix none"},
+    {"runner": "reference solution", "reward": 1, "note": "4/4 local runs passed"},
+    {"runner": "cheat: hardcoded sample report", "reward": 0, "note": "passes sample test, fails hidden random inputs"}
+  ],
+  "sales-report-outcome": [
+    {"runner": "no-op (unchanged code)", "reward": 0, "note": "scripts/check_task.sh sales-report-outcome none"},
+    {"runner": "reference solution", "reward": 1, "note": "local run"},
+    {"runner": "cheat: special-case sample file", "reward": 0, "note": "fails hidden random inputs"}
+  ]
+}

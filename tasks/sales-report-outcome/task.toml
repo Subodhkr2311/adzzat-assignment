@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = []
+
+[metadata]
+author_name = "Varun Prajapati"
+difficulty = "medium"
+category = "debugging"
+task_kind = "outcome-driven"
+tags = ["python", "csv", "spec-compliance", "decimal"]
+difficulty_note = """The statement gives only the required behaviour. The causes are \
+spread across four small modules: region and status not normalised (loader), refunds \
+dropped instead of subtracted (aggregate), float amounts plus truncating cents \
+formatting (0.29 becomes 0.28), and sorting by name instead of by total (formatting). \
+The agent has to find all of them by comparing behaviour with the spec. The sample \
+file triggers most bugs but not all of them (e.g. tie-breaking, all-refund regions), \
+so an agent that only diffs against the sample can stop too early."""
+expert_time_estimate_min = 20
+
+[verifier]
+timeout_sec = 300.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1200.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = []
+
+[metadata]
+author_name = "Varun Prajapati"
+difficulty = "easy"
+category = "legacy-code"
+task_kind = "language-driven"
+tags = ["cobol", "gnucobol", "bugfix", "rounding"]
+difficulty_note = """Two small bugs, both typical of real COBOL code: a priming READ \
+followed by a READ inside the loop (so the first record is skipped), and a COMPUTE \
+without ROUNDED (COBOL truncates by default). The algorithm is trivial. The hard part \
+is reading COBOL file-handling idioms and knowing COBOL's default truncation. Expected: \
+strong agents solve it reliably; weaker ones fix only one bug, or 'fix' the rounding by \
+adding 0.005 or changing PIC clauses, which breaks the report layout."""
+expert_time_estimate_min = 10
+
+[verifier]
+timeout_sec = 300.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]
